@@ -1,0 +1,135 @@
+// Grafana Alloy configuration for log collection
+
+// Loki endpoint configuration
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
+
+// System logs discovery
+local.file_match "system_logs" {
+  path_targets = [
+    {
+      __path__ = "/var/log/*.log",
+      job = "varlogs",
+    },
+    {
+      __path__ = "/var/log/syslog",
+      job = "syslog",
+    },
+    {
+      __path__ = "/var/log/kern.log",
+      job = "kernel",
+    },
+  ]
+}
+
+// Docker container logs discovery
+discovery.docker "containers" {
+  host = "unix:///var/run/docker.sock"
+}
+
+// Label each container's logs with its name and compose service, so they can be
+// told apart instead of all landing under job="containerlogs"
+discovery.relabel "containers" {
+  targets = []
+
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex         = "/(.*)"
+    target_label  = "container"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label  = "compose_service"
+  }
+}
+
+// Traefik access logs discovery
+local.file_match "traefik_access_logs" {
+  path_targets = [
+    {
+      __path__ = "/var/log/traefik/access.log*",
+      job = "traefik_access_logs",
+    },
+  ]
+}
+
+// System logs processing
+loki.source.file "system_logs" {
+  targets    = local.file_match.system_logs.targets
+  forward_to = [loki.process.system_logs.receiver]
+}
+
+loki.process "system_logs" {
+  forward_to = [loki.write.default.receiver]
+
+  stage.static_labels {
+    values = {
+      source = "system",
+    }
+  }
+}
+
+// Docker container logs processing. The Docker API already strips the
+// json-file wrapper, so lines arrive as the container printed them.
+loki.source.docker "containers" {
+  host          = "unix:///var/run/docker.sock"
+  targets       = discovery.docker.containers.targets
+  relabel_rules = discovery.relabel.containers.rules
+  forward_to    = [loki.process.docker_logs.receiver]
+}
+
+loki.process "docker_logs" {
+  forward_to = [loki.write.default.receiver]
+
+  stage.static_labels {
+    values = {
+      job = "containerlogs",
+    }
+  }
+}
+
+// Traefik access logs processing
+loki.source.file "traefik_access_logs" {
+  targets    = local.file_match.traefik_access_logs.targets
+  forward_to = [loki.process.traefik_access_logs.receiver]
+}
+
+loki.process "traefik_access_logs" {
+  forward_to = [loki.write.default.receiver]
+
+  stage.static_labels {
+    values = {
+      job = "traefik_access_logs",
+    }
+  }
+
+  stage.json {
+    drop_malformed = true
+    expressions = {
+      level = "level",
+      msg   = "msg",
+      time  = "time",
+    }
+  }
+
+  stage.labels {
+    values = {
+      level = "",
+    }
+  }
+
+  stage.timestamp {
+    source = "time"
+    format = "RFC3339"
+  }
+}
+
+// Logging configuration
+logging {
+  level  = "info"
+  format = "logfmt"
+}

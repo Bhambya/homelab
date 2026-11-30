@@ -532,6 +532,36 @@ services:
       - ./prometheus:/etc/prometheus
       - prom_data:/prometheus
 
+  loki:
+    image: "grafana/loki:3.7.10"
+    container_name: loki
+    restart: unless-stopped
+    networks:
+      - prometheus
+    command: -config.file=/etc/loki/config.yaml
+    volumes:
+      - ./loki:/etc/loki
+      - loki_data:/tmp/loki
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  alloy:
+    image: "grafana/alloy:v1.22.0@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189"
+    container_name: alloy
+    restart: unless-stopped
+    networks:
+      - prometheus
+    volumes:
+      - ./alloy:/etc/alloy
+      - /var/log:/var/log:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    command: run --server.http.listen-addr=0.0.0.0:12345 --storage.path=/tmp/alloy /etc/alloy/config.alloy
+    depends_on:
+      - loki
+
   node_exporter:
     image: "quay.io/prometheus/node-exporter:v1.12.1"
     container_name: node_exporter
@@ -777,4 +807,5 @@ networks:
 volumes:
   gluetun:
   prom_data:
+  loki_data:
   filebrowser_data:

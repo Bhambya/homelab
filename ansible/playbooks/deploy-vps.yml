@@ -26,6 +26,10 @@
         service: prometheus
       - path: "hosts/vps/docker/olivetin/"
         service: olivetin
+      - path: "hosts/vps/docker/loki/"
+        service: loki
+      - path: "hosts/vps/docker/alloy/"
+        service: alloy
   environment:
     PATH: "~/.local/bin:{{ lookup('env', 'PATH') }}"
   tasks:

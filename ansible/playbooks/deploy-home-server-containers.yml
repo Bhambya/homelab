@@ -21,6 +21,10 @@
         service: github-runner
       - path: "hosts/home-server-containers/docker/prometheus/"
         service: prometheus
+      - path: "hosts/home-server-containers/docker/loki/"
+        service: loki
+      - path: "hosts/home-server-containers/docker/alloy/"
+        service: alloy
   environment:
     PATH: "~/.local/bin:{{ lookup('env', 'PATH') }}"
   tasks:

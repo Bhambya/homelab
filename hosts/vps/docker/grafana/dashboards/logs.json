@@ -76,7 +76,7 @@
             "uid": "loki"
           },
           "editorMode": "code",
-          "expr": "sum by (job) (count_over_time({job=~\".+\"}[$__range]))",
+          "expr": "sum by (job, container) (count_over_time({job=~\".+\"}[$__range]))",
           "queryType": "",
           "refId": "A"
         }
@@ -169,7 +169,7 @@
             "uid": "loki"
           },
           "editorMode": "code",
-          "expr": "sum by (job) (rate({job=~\".+\"}[$__rate_interval]))",
+          "expr": "sum by (job, container) (rate({job=~\".+\"}[$__rate_interval]))",
           "queryType": "",
           "refId": "A"
         }
@@ -243,12 +243,12 @@
             "uid": "loki"
           },
           "editorMode": "code",
-          "expr": "{job=\"traefik\"}",
+          "expr": "{job=\"traefik_access_logs\"}",
           "queryType": "",
           "refId": "A"
         }
       ],
-      "title": "Traefik Logs",
+      "title": "Traefik Access Logs",
       "type": "logs"
     },
     {

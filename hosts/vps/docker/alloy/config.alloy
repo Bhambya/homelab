@@ -30,6 +30,23 @@ discovery.docker "containers" {
   host = "unix:///var/run/docker.sock"
 }
 
+// Label each container's logs with its name and compose service, so they can be
+// told apart instead of all landing under job="containerlogs"
+discovery.relabel "containers" {
+  targets = []
+
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex         = "/(.*)"
+    target_label  = "container"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label  = "compose_service"
+  }
+}
+
 // Traefik access logs discovery
 local.file_match "traefik_access_logs" {
   path_targets = [
@@ -74,18 +91,15 @@ loki.process "system_logs" {
       source = "system",
     }
   }
-
-  stage.timestamp {
-    source = "timestamp"
-    format = "RFC3339"
-  }
 }
 
-// Docker container logs processing
+// Docker container logs processing. The Docker API already strips the
+// json-file wrapper, so lines arrive as the container printed them.
 loki.source.docker "containers" {
-  host       = "unix:///var/run/docker.sock"
-  targets    = discovery.docker.containers.targets
-  forward_to = [loki.process.docker_logs.receiver]
+  host          = "unix:///var/run/docker.sock"
+  targets       = discovery.docker.containers.targets
+  relabel_rules = discovery.relabel.containers.rules
+  forward_to    = [loki.process.docker_logs.receiver]
 }
 
 loki.process "docker_logs" {
@@ -95,23 +109,6 @@ loki.process "docker_logs" {
     values = {
       job = "containerlogs",
     }
-  }
-
-  stage.json {
-    expressions = {
-      output = "log",
-      stream = "stream",
-      time   = "time",
-    }
-  }
-
-  stage.timestamp {
-    source = "time"
-    format = "RFC3339Nano"
-  }
-
-  stage.output {
-    source = "output"
   }
 }
 
