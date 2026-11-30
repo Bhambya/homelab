@@ -1,6 +1,6 @@
 services:
   traefik:
-    image: 'traefik:v3.7.19@sha256:a6c0194dda77bcb804824580f36fa7edc56e315b1acfe933366c8b52844a78a4'
+    image: 'traefik:v3.8.0@sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17'
     container_name: 'traefik'
     restart: 'always'
     security_opt:
@@ -361,7 +361,7 @@ services:
       traefik.http.services.radarr.loadbalancer.server.port: '7878'
 
   lidarr:
-    image: linuxserver/lidarr:3.1.6@sha256:8fb40ada166dd1880cb1b166df5bcbb081107523f20ab60df05c313e2052a467
+    image: linuxserver/lidarr:3.1.6@sha256:c4285344c994b34e1ae7db8d57c1702dcfe88b8e10c98a0cdf0f74aba8b58b9c
     container_name: lidarr
     network_mode: "service:gluetun" # Routes all traffic through Gluetun
     environment:
