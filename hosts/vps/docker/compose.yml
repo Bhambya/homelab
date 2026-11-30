@@ -365,6 +365,7 @@ services:
     environment:
       TZ: ${TIME_ZONE}
       GF_ENABLE_GZIP: true
+      GF_ANALYTICS_REPORTING_ENABLED: false
       GF_SERVER_ROOT_URL: https://grafana.${BASE_DOMAIN}
       GF_AUTH_BASIC_ENABLED: false
       GF_AUTH_DISABLE_LOGIN_FORM: true
