@@ -5,11 +5,11 @@ server:
 
 common:
   instance_addr: 0.0.0.0
-  path_prefix: /tmp/loki
+  path_prefix: /loki
   storage:
     filesystem:
-      chunks_directory: /tmp/loki/chunks
-      rules_directory: /tmp/loki/rules
+      chunks_directory: /loki/chunks
+      rules_directory: /loki/rules
   replication_factor: 1
   ring:
     kvstore:
@@ -34,8 +34,8 @@ schema_config:
 
 storage_config:
   tsdb_shipper:
-    active_index_directory: /tmp/loki/tsdb-index
-    cache_location: /tmp/loki/tsdb-cache
+    active_index_directory: /loki/tsdb-index
+    cache_location: /loki/tsdb-cache
 
 limits_config:
   retention_period: 720h  # 30 days
@@ -52,7 +52,7 @@ table_manager:
   retention_period: 720h  # 30 days
 
 compactor:
-  working_directory: /tmp/loki/boltdb-shipper-compactor
+  working_directory: /loki/boltdb-shipper-compactor
   compaction_interval: 10m
   retention_enabled: true
   retention_delete_delay: 2h
@@ -63,8 +63,8 @@ ruler:
   storage:
     type: local
     local:
-      directory: /tmp/loki/rules
-  rule_path: /tmp/loki/rules-temp
+      directory: /loki/rules
+  rule_path: /loki/rules-temp
   ring:
     kvstore:
       store: inmemory
