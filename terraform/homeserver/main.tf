@@ -11,13 +11,6 @@ resource "proxmox_virtual_environment_download_file" "ubuntu_cloud_image" {
 
 locals {
   adguard_host_ip = "192.168.1.107"
-  adguard_config = templatefile("${path.module}/adguard_home_config.tftpl",
-    {
-      base_domain : var.base_domain,
-      host_ip : local.adguard_host_ip,
-      admin_password_hash : data.bitwarden_secret.adguard_admin_password_hash.value
-    }
-  )
 }
 
 module "adguard" {
@@ -39,12 +32,7 @@ module "adguard" {
     trimspace(file(var.ssh_public_key_path)),
     trimspace(data.bitwarden_secret.github_ci_ansible_ssh_public_key.value)
   ]
-  additional_rumcmds = [
-    "curl -fsSL https://raw.githubusercontent.com/AdguardTeam/AdGuardHome/master/scripts/install.sh | sh -s -- -c beta -v",
-    "/opt/AdGuardHome/AdGuardHome -s stop",
-    indent(4, "|\ncat > /opt/AdGuardHome/AdGuardHome.yaml <<'EOAC'\n${local.adguard_config}\nEOAC"),
-    "/opt/AdGuardHome/AdGuardHome -s start"
-  ]
+  # AdGuard Home is installed and configured by ansible/playbooks/deploy-home-server-adguard.yml
   ufw_allow_rules = [
     "ssh",
     "http",

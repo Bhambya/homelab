@@ -1,0 +1,49 @@
+---
+- name: Deploy AdGuard Home
+  hosts: home-server-adguard
+  become: true
+  vars:
+    adguard_dir: /opt/AdGuardHome
+    adguard_config: "{{ adguard_dir }}/AdGuardHome.yaml"
+    # Local checkout on the control node (the GitHub workspace in CI)
+    github_workdir: "{{ playbook_dir | dirname | dirname }}"
+  tasks:
+    - name: Check if AdGuard Home is installed
+      ansible.builtin.stat:
+        path: "{{ adguard_dir }}/AdGuardHome"
+      register: adguard_binary
+
+    # The install script also registers and starts the AdGuardHome systemd service.
+    # Updates are handled by patch.yml (AdGuardHome --update).
+    - name: Install AdGuard Home
+      ansible.builtin.shell: >-
+        set -o pipefail &&
+        curl -fsSL https://raw.githubusercontent.com/AdguardTeam/AdGuardHome/master/scripts/install.sh
+        | sh -s -- -c beta -v
+      args:
+        executable: /bin/bash
+      when: not adguard_binary.stat.exists
+
+    # AdGuard Home rewrites this file when settings are changed in the web UI.
+    # Those changes are overwritten on the next deploy, so make them here instead.
+    - name: Write AdGuard Home config
+      ansible.builtin.template:
+        src: "{{ github_workdir }}/hosts/home-server-adguard/AdGuardHome.yaml.j2"
+        dest: "{{ adguard_config }}"
+        owner: root
+        group: root
+        mode: "0600"
+        validate: "{{ adguard_dir }}/AdGuardHome --check-config -c %s"
+      notify: Restart AdGuard Home
+
+    - name: Ensure AdGuard Home is running
+      ansible.builtin.systemd_service:
+        name: AdGuardHome
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Restart AdGuard Home
+      ansible.builtin.systemd_service:
+        name: AdGuardHome
+        state: restarted

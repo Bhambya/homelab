@@ -2,11 +2,11 @@ http:
   pprof:
     port: 6060
     enabled: false
-  address: ${host_ip}:80
+  address: {{ home_network_address }}:80
   session_ttl: 720h
 users:
   - name: admin
-    password: ${admin_password_hash}
+    password: {{ vault_adguard_admin_password_hash }}
 auth_attempts: 5
 block_auth_min: 15
 http_proxy: ""
@@ -14,7 +14,7 @@ language: en
 theme: auto
 dns:
   bind_hosts:
-    - ${host_ip}
+    - {{ home_network_address }}
   port: 53
   anonymize_client_ip: true
   ratelimit: 20
@@ -139,9 +139,9 @@ filters:
     id: 9
 whitelist_filters: []
 user_rules:
-  - '||home.${base_domain}^$dnsrewrite=NOERROR;A;192.168.1.103'
-  - 'immich.${base_domain}^$dnsrewrite=NOERROR;A;192.168.1.103'
-  - 'jellyfin.${base_domain}^$dnsrewrite=NOERROR;A;192.168.1.103'
+  - '||home.{{ vault_base_domain }}^$dnsrewrite=NOERROR;A;192.168.1.103'
+  - 'immich.{{ vault_base_domain }}^$dnsrewrite=NOERROR;A;192.168.1.103'
+  - 'jellyfin.{{ vault_base_domain }}^$dnsrewrite=NOERROR;A;192.168.1.103'
   - containers^$dnsrewrite=NOERROR;A;192.168.1.103
   - containers.local^$dnsrewrite=NOERROR;A;192.168.1.103
   - proxmox^$dnsrewrite=NOERROR;A;192.168.1.100

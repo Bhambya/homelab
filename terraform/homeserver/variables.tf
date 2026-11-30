@@ -3,12 +3,6 @@ variable "ssh_public_key_path" {
   type        = string
 }
 
-variable "base_domain" {
-  description = "Your homelab TLD. Eg. example.com"
-  type        = string
-  sensitive   = true
-}
-
 variable "s3_endpoint" {
   description = "Endpoint for S3 state storage. Get it from BW secret a0bb68fa-f576-4e3c-9f43-b390015ab952"
   type        = string

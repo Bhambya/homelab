@@ -50,10 +50,11 @@ ansible-playbook -i ansible/inventory.yml -i .secrets/inventory ansible/playbook
 hosts/
   vps/docker/compose.yml          # All VPS services (Traefik, Authelia, Grafana, etc.)
   home-server-containers/docker/compose.yml  # Home services (Immich, Jellyfin, etc.)
+  home-server-adguard/AdGuardHome.yaml.j2   # AdGuard Home config (not Docker)
   {host}/secret-mappings.yml      # Maps env var names / secret files → vault_* variable names
   {host}/crons.yml                # Cron jobs deployed to each host
 ansible/
-  playbooks/                      # deploy-vps.yml, deploy-home-server-containers.yml, patch.yml
+  playbooks/                      # deploy-vps.yml, deploy-home-server-containers.yml, deploy-home-server-adguard.yml, patch.yml
   roles/                          # manage_crons, restore_postgres_backup, write_env_file, write_secret_file
   inventory.yml
 terraform/

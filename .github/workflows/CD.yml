@@ -15,6 +15,7 @@ on:
         options:
           - vps
           - home-server-containers
+          - home-server-adguard
 
 jobs:
   deploy:
