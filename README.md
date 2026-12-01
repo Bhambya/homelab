@@ -274,9 +274,10 @@ For manual deployments or troubleshooting:
 pip install -r ansible/requirements.txt
 ansible-galaxy role install -r ansible/requirements.yml
 
-# Check out the secrets and store the vault password in the macOS keychain (once)
+# Check out the secrets and store the vault password in the macOS keychain (once).
+# -T "" makes every read prompt, so other programs can't fetch it silently.
 git clone git@github.com:Bhambya/homelab-secrets.git .secrets
-security add-generic-password -a homelab -s ansible-vault -w
+security add-generic-password -a homelab -s ansible-vault -T "" -w
 
 # Deploy to VPS
 ANSIBLE_CONFIG=ansible/ansible.cfg ansible-playbook -i ansible/inventory.yml -i .secrets/inventory ansible/playbooks/deploy-vps.yml
