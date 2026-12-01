@@ -26,6 +26,10 @@
 
     # AdGuard Home rewrites this file when settings are changed in the web UI.
     # Those changes are overwritten on the next deploy, so make them here instead.
+    # It also rewrites it on every start in its own format (key order, defaults,
+    # durations like 30d) and migrates schema_version after updates. Keep the
+    # template byte-identical to that output, or every deploy reports changed and
+    # restarts AdGuard. To resync, copy the live file back into the template.
     - name: Write AdGuard Home config
       ansible.builtin.template:
         src: "{{ github_workdir }}/hosts/home-server-adguard/AdGuardHome.yaml.j2"
