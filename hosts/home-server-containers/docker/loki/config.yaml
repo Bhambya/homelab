@@ -69,3 +69,7 @@ ruler:
     kvstore:
       store: inmemory
   enable_api: true
+
+# Stop sending usage reports to stats.grafana.org
+analytics:
+  reporting_enabled: false
