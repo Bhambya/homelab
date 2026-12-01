@@ -651,7 +651,7 @@ services:
       traefik.http.routers.excalidraw.tls.certresolver: "cloudflare"
 
   pinchflat:
-    image: ghcr.io/thebadfella/pinchflat-ngx:2026.11.2
+    image: ghcr.io/thebadfella/pinchflat-ngx:2026.11.3
     container_name: pinchflat
     restart: unless-stopped
     environment:
