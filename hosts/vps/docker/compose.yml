@@ -1080,7 +1080,7 @@ services:
       timeout: 10s
 
   dawarich:
-    image: "freikin/dawarich:1.23.0"
+    image: "freikin/dawarich:1.24.0"
     container_name: dawarich
     restart: unless-stopped
     stdin_open: true
@@ -1146,7 +1146,7 @@ services:
       traefik.http.routers.dawarich.middlewares: bypass-authelia@file
 
   dawarich-sidekiq:
-    image: "freikin/dawarich:1.23.0"
+    image: "freikin/dawarich:1.24.0"
     container_name: dawarich-sidekiq
     restart: unless-stopped
     stdin_open: true
@@ -1218,7 +1218,7 @@ services:
     restart: "unless-stopped"
 
   olivetin:
-    image: "ghcr.io/olivetin/olivetin:3000.22.0@sha256:e8441343ab8e3d13daa83f4cb2a00d9fa3510953a6040a556a805918f5636264"
+    image: "ghcr.io/olivetin/olivetin:3000.24.0@sha256:fc4c6cc4df8875393a66fc44a25eb1eb681f195f13a034fb9c60376a21035652"
     container_name: olivetin
     restart: unless-stopped
     # The docker socket needs root (or the host's docker group). Root here gives nothing
