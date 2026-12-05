@@ -338,7 +338,7 @@ services:
       traefik.http.services.sonarr.loadbalancer.server.port: '8989'
 
   radarr:
-    image: linuxserver/radarr:7.0.3@sha256:044788f5508b7f67a3e0368cdd142c77c4d4cd5aec2efaba53e1a68b6b6231e7
+    image: linuxserver/radarr:7.0.3@sha256:77dff080a4596fc5d13ed3af0753aa34747d7b600b8d7b831b6f5bb9e1cbeb9b
     container_name: radarr
     network_mode: "service:gluetun" # Routes all traffic through Gluetun
     environment:
@@ -711,7 +711,7 @@ services:
       traefik.http.routers.audiobookshelf.tls.certresolver: "cloudflare"
 
   navidrome:
-    image: deluan/navidrome:0.64.2
+    image: deluan/navidrome:0.65.0
     container_name: navidrome
     restart: unless-stopped
     user: 1000:1000
