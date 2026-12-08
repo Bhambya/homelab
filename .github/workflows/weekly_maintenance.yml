@@ -2,7 +2,7 @@ name: Weekly host maintenance
 
 on:
   schedule:
-    - cron: "0 22 * * 1" # At 03:30 IST, only on Tuesday
+    - cron: "0 19 * * 1" # At 00:30 IST, only on Tuesday
   workflow_dispatch:
     inputs:
       batch_size:
