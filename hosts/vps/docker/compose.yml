@@ -1,6 +1,6 @@
 services:
   redis-authelia:
-    image: "redis:8.12.0"
+    image: "redis:8.12.1"
     container_name: "redis-authelia"
     restart: unless-stopped
     networks:
@@ -515,7 +515,7 @@ services:
     restart: unless-stopped
 
   redis-paperless:
-    image: "redis:8.12.0"
+    image: "redis:8.12.1"
     container_name: "redis-paperless"
     restart: unless-stopped
     networks:
@@ -813,7 +813,7 @@ services:
       traefik.http.routers.glance.middlewares: secured@file
 
   redis-docmost:
-    image: "redis:8.12.0"
+    image: "redis:8.12.1"
     container_name: "redis-docmost"
     restart: unless-stopped
     networks:
@@ -904,7 +904,7 @@ services:
         restart: true
 
   redis-nextcloud:
-    image: "redis:8.12.0"
+    image: "redis:8.12.1"
     container_name: "redis-nextcloud"
     restart: unless-stopped
     networks:
@@ -1000,7 +1000,7 @@ services:
       traefik.http.routers.collabora-admin.middlewares: secured@file
 
   redis-dawarich:
-    image: "redis:8.12.0"
+    image: "redis:8.12.1"
     container_name: "redis-dawarich"
     restart: unless-stopped
     networks:
@@ -1218,7 +1218,7 @@ services:
     restart: "unless-stopped"
 
   olivetin:
-    image: "ghcr.io/olivetin/olivetin:3000.24.0@sha256:fc4c6cc4df8875393a66fc44a25eb1eb681f195f13a034fb9c60376a21035652"
+    image: "ghcr.io/olivetin/olivetin:3000.24.1@sha256:7f691595bb181c23e78075f877f6e74d9433561aa93498ef6a4cf3a2f3d15fa7"
     container_name: olivetin
     restart: unless-stopped
     # The docker socket needs root (or the host's docker group). Root here gives nothing
