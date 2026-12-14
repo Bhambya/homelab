@@ -879,7 +879,7 @@ services:
   atuin:
     container_name: atuin
     restart: unless-stopped
-    image: ghcr.io/atuinsh/atuin:18.26.0
+    image: ghcr.io/atuinsh/atuin:18.27.0
     command: start
     networks:
       - proxy
