@@ -731,7 +731,7 @@ services:
       traefik.http.routers.navidrome.tls.certresolver: "cloudflare"
 
   github-runner:
-    image: myoung34/github-runner:2.338.2-ubuntu-noble
+    image: myoung34/github-runner:2.339.0-ubuntu-noble
     container_name: github-runner
     restart: unless-stopped
     # Routes all traffic through Gluetun
