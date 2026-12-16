@@ -252,7 +252,10 @@
       "matchPackageNames": [
         "linuxserver/jellyfin"
       ],
-      "allowedVersions": "!/^20\\d\\d\\./"
+      "allowedVersions": "!/^20\\d\\d\\./",
+      // Since 12.0 linuxserver only publishes suffixed tags like 12.4ubu2604-ls64 (no bare 12.4).
+      // The ubuntu base is the compatibility part; the ls build number is the build.
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)(\\.(?<patch>\\d+))?(?<compatibility>ubu\\d+)-ls(?<build>\\d+)$"
     },
     {
       "description": "Ignore old qbittorrent version which is higher in value!!",
