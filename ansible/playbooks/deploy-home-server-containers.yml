@@ -17,8 +17,6 @@
         service: gatus
       - path: "hosts/home-server-containers/docker/grafana/"
         service: grafana
-      - path: "hosts/home-server-containers/docker/github-runner/"
-        service: github-runner
       - path: "hosts/home-server-containers/docker/prometheus/"
         service: prometheus
       - path: "hosts/home-server-containers/docker/loki/"

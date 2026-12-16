@@ -73,8 +73,7 @@
       "matchDatasources": ["docker"],
       "matchDepNames": [
         "ghcr.io/advplyr/audiobookshelf",
-        "ghcr.io/atuinsh/atuin",
-        "ghcr.io/falcondev-oss/github-actions-cache-server"
+        "ghcr.io/atuinsh/atuin"
       ],
       "overrideDatasource": "github-releases",
       "overridePackageName": "{{replace 'ghcr.io/' '' depName}}",
