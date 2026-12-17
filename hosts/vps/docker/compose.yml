@@ -264,7 +264,7 @@ services:
 
   stirling-pdf:
     container_name: "stirling-pdf"
-    image: "stirlingtools/stirling-pdf:3.5.0"
+    image: "stirlingtools/stirling-pdf:3.6.0"
     volumes:
       - /var/lib/docker-data/stirling-pdf/trainingData:/usr/share/tessdata # Required for extra OCR languages
       - /var/lib/docker-data/stirling-pdf/extraConfigs:/configs
@@ -879,7 +879,7 @@ services:
   atuin:
     container_name: atuin
     restart: unless-stopped
-    image: ghcr.io/atuinsh/atuin:18.27.0
+    image: ghcr.io/atuinsh/atuin:18.28.0
     command: start
     networks:
       - proxy
