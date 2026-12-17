@@ -277,6 +277,34 @@ services:
       traefik.http.routers.qbit_manage.tls.certresolver: "cloudflare"
       traefik.http.services.qbit_manage.loadbalancer.server.port: '8181'
 
+  # Keeps the MAM dynamic seedbox IP in sync with gluetun's exit IP.
+  # MOUSEHOLE_SEED_COOKIE is only read when no state file exists yet;
+  # after that, mousehole stores and rotates the cookie itself.
+  mousehole:
+    image: tmmrtn/mousehole:0.6.0
+    container_name: mousehole
+    # Must share gluetun's network so MAM sees the same IP as qbittorrent
+    network_mode: "service:gluetun"
+    environment:
+      - TZ=${TZ}
+      - MOUSEHOLE_SEED_COOKIE=${MAM_ID}
+      - MOUSEHOLE_AUTH_PASSWORD=${MOUSEHOLE_AUTH_PASSWORD}
+      - MOUSEHOLE_ALLOWED_HOSTS=mousehole.home.${BASE_DOMAIN}
+      - MOUSEHOLE_HTTPS_ONLY_COOKIES=true
+    volumes:
+      - /var/lib/docker-data/mousehole:/var/lib/mousehole
+    restart: unless-stopped
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true
+    labels:
+      traefik.enable: 'true'
+      traefik.http.routers.mousehole.rule: 'Host(`mousehole.home.${BASE_DOMAIN}`)'
+      traefik.http.routers.mousehole.tls: "true"
+      traefik.http.routers.mousehole.tls.certresolver: "cloudflare"
+      traefik.http.services.mousehole.loadbalancer.server.port: '5010'
+
   flaresolverr:
     image: ghcr.io/flaresolverr/flaresolverr:v3.5.2
     network_mode: "service:gluetun" # Routes all traffic through Gluetun
