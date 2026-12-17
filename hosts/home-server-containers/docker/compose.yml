@@ -292,6 +292,7 @@ services:
       - MOUSEHOLE_ALLOWED_HOSTS=mousehole.home.${BASE_DOMAIN}
       - MOUSEHOLE_ALLOWED_ORIGINS=https://mousehole.home.${BASE_DOMAIN}
       - MOUSEHOLE_HTTPS_ONLY_COOKIES=true
+      - MOUSEHOLE_UPDATE_INTERVAL_SECONDS=3600
     volumes:
       - /var/lib/docker-data/mousehole:/var/lib/mousehole
     restart: unless-stopped
