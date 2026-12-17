@@ -290,6 +290,7 @@ services:
       - MOUSEHOLE_SEED_COOKIE=${MAM_ID}
       - MOUSEHOLE_AUTH_PASSWORD=${MOUSEHOLE_AUTH_PASSWORD}
       - MOUSEHOLE_ALLOWED_HOSTS=mousehole.home.${BASE_DOMAIN}
+      - MOUSEHOLE_ALLOWED_ORIGINS=https://mousehole.home.${BASE_DOMAIN}
       - MOUSEHOLE_HTTPS_ONLY_COOKIES=true
     volumes:
       - /var/lib/docker-data/mousehole:/var/lib/mousehole

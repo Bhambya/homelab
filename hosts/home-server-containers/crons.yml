@@ -15,11 +15,6 @@ cron_jobs:
     minute: "1"
     user: "root"
 
-  # Replaced by the mousehole container; kept as absent so deploys remove it from the host
-  - name: "MyAnonymouse Seedbox IP update"
-    user: "root"
-    state: "absent"
-
   # At 03:00, every day
   # Sonarr only renames on import, so files keep stale names (e.g. TBA titles) after metadata refreshes
   - name: "Sonarr rename all series"
