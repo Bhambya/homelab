@@ -665,7 +665,6 @@ services:
       XDG_CACHE_HOME: /cache
       # expanded by backrest from ${VAR} references in the external config
       # auth
-      AUTH_USER: ${BACKREST_AUTH_USER}
       AUTH_PASSWORD_BCRYPT: ${BACKREST_AUTH_PASSWORD_BCRYPT}
       # main repo
       REPO_URI: ${BACKREST_REPO_URI}
