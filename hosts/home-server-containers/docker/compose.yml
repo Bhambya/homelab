@@ -634,6 +634,8 @@ services:
       - /var/lib/docker-data/backrest/data:/data/
       - /var/lib/docker-data/backrest/config:/config/
       - /var/lib/docker-data/backrest/cache:/cache/
+      # declarative config; a directory mount so git replacing the file is picked up on restart
+      - ./backrest:/etc/backrest:ro
       # backup paths
       - /var/lib/docker-data/apprise/config:/var/lib/docker-data/apprise/config/:ro
       - /var/lib/docker-data/backrest/config:/var/lib/docker-data/backrest/config/:ro
@@ -659,7 +661,21 @@ services:
       TZ: ${TIME_ZONE}
       BACKREST_DATA: /data
       BACKREST_CONFIG: /config/config.json
+      BACKREST_EXTERNAL_CONFIG: /etc/backrest/config.json
       XDG_CACHE_HOME: /cache
+      # expanded by backrest from ${VAR} references in the external config
+      # auth
+      AUTH_USER: ${BACKREST_AUTH_USER}
+      AUTH_PASSWORD_BCRYPT: ${BACKREST_AUTH_PASSWORD_BCRYPT}
+      # main repo
+      REPO_URI: ${BACKREST_REPO_URI}
+      REPO_PASSWORD: ${BACKREST_REPO_PASSWORD}
+      REPO_ACCESS_KEY_ID: ${BACKREST_REPO_ACCESS_KEY_ID}
+      REPO_SECRET_ACCESS_KEY: ${BACKREST_REPO_SECRET_ACCESS_KEY}
+      # immich repo
+      IMMICH_REPO_URI: ${BACKREST_IMMICH_REPO_URI}
+      IMMICH_REPO_PASSWORD: ${BACKREST_IMMICH_REPO_PASSWORD}
+      IMMICH_REPO_GOOGLE_PROJECT_ID: ${BACKREST_IMMICH_REPO_GOOGLE_PROJECT_ID}
     labels:
       traefik.enable: "true"
       traefik.http.routers.backrest.rule: "Host(`backrest.home.${BASE_DOMAIN}`)"

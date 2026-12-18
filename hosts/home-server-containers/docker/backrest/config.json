@@ -1,0 +1,157 @@
+{
+  "instance":  "pune-home-server",
+  "repos":  [
+    {
+      "id":  "cloudflare-pune-home-server-backup",
+      "uri":  "${REPO_URI}",
+      "guid":  "61ea37f1e6cac91462cb406ea00ecb4bf8bb297d04d9a92ac0c00fd58e2fbc28",
+      "password":  "${REPO_PASSWORD}",
+      "env":  [
+        "AWS_ACCESS_KEY_ID=${REPO_ACCESS_KEY_ID}",
+        "AWS_SECRET_ACCESS_KEY=${REPO_SECRET_ACCESS_KEY}"
+      ],
+      "prunePolicy":  {
+        "schedule":  {
+          "cron":  "40 1 * * 0",
+          "clock":  "CLOCK_LAST_RUN_TIME"
+        },
+        "maxUnusedPercent":  5
+      },
+      "checkPolicy":  {
+        "schedule":  {
+          "disabled":  true,
+          "clock":  "CLOCK_LAST_RUN_TIME"
+        },
+        "readDataSubsetPercent":  100
+      },
+      "hooks":  [
+        {
+          "conditions":  [
+            "CONDITION_ANY_ERROR"
+          ],
+          "actionCommand":  {
+            "command":  "curl -X POST -F \"body=[{{ .Repo.Id }}] {{ .EventName .Event }} failed with error \"{{ .ShellEscape .Error }} http://apprise:8000/notify/apprise"
+          }
+        },
+        {
+          "conditions":  [
+            "CONDITION_CHECK_SUCCESS",
+            "CONDITION_PRUNE_SUCCESS"
+          ],
+          "actionCommand":  {
+            "command":  "curl -X POST -F \"body=Backrest [{{ .Repo.Id }}] ✅ {{ .EventName .Event }}!\" http://apprise:8000/notify/apprise"
+          }
+        }
+      ],
+      "commandPrefix":  {}
+    },
+    {
+      "id":  "immich-backup",
+      "uri":  "${IMMICH_REPO_URI}",
+      "guid":  "ff14564ea873e54d3e017632033c7b4bea43f00fea957ec18207f5e242ea0902",
+      "password":  "${IMMICH_REPO_PASSWORD}",
+      "env":  [
+        "GOOGLE_APPLICATION_CREDENTIALS=/creds/restic-immich-backup-key.json",
+        "GOOGLE_PROJECT_ID=${IMMICH_REPO_GOOGLE_PROJECT_ID}"
+      ],
+      "prunePolicy":  {
+        "schedule":  {
+          "disabled":  true,
+          "clock":  "CLOCK_LAST_RUN_TIME"
+        },
+        "maxUnusedPercent":  10
+      },
+      "checkPolicy":  {
+        "schedule":  {
+          "disabled":  true,
+          "clock":  "CLOCK_LAST_RUN_TIME"
+        },
+        "readDataSubsetPercent":  0
+      },
+      "hooks":  [
+        {
+          "conditions":  [
+            "CONDITION_ANY_ERROR"
+          ],
+          "actionCommand":  {
+            "command":  "curl -X POST -F \"body=[{{ .Repo.Id }}] {{ .EventName .Event }} failed with error \"{{ .ShellEscape .Error }} http://apprise:8000/notify/apprise"
+          }
+        },
+        {
+          "conditions":  [
+            "CONDITION_CHECK_SUCCESS",
+            "CONDITION_PRUNE_SUCCESS"
+          ],
+          "actionCommand":  {
+            "command":  "curl -X POST -F \"body=Backrest [{{ .Repo.Id }}] ✅ {{ .EventName .Event }}!\" http://apprise:8000/notify/apprise"
+          }
+        }
+      ],
+      "commandPrefix":  {}
+    }
+  ],
+  "plans":  [
+    {
+      "id":  "docker-data",
+      "repo":  "cloudflare-pune-home-server-backup",
+      "paths":  [
+        "/var/lib/docker-data/apprise/config",
+        "/var/lib/docker-data/audiobookshelf",
+        "/var/lib/docker-data/backrest/config",
+        "/var/lib/docker-data/bazarr/config/backup",
+        "/var/lib/docker-data/immich/backups",
+        "/var/lib/docker-data/pinchflat/config",
+        "/var/lib/docker-data/prowlarr/config/Backups",
+        "/var/lib/docker-data/qbit_manage",
+        "/var/lib/docker-data/qbittorrent",
+        "/var/lib/docker-data/radarr/config/Backups",
+        "/var/lib/docker-data/sonarr/config/Backups"
+      ],
+      "excludes":  [
+        "/var/lib/docker-data/pinchflat/config/logs/**",
+        "/var/lib/docker-data/qbittorrent/config/.cache/**",
+        "/var/lib/docker-data/qbittorrent/config/qBittorrent/logs/**",
+        "/var/lib/docker-data/qbittorrent/config/qBittorrent/GeoDB/**",
+        "/var/lib/docker-data/audiobookshelf/metadata/cache/**",
+        "/var/lib/docker-data/qbit_manage/logs/**"
+      ],
+      "schedule":  {
+        "cron":  "10 2 * * *",
+        "clock":  "CLOCK_LAST_RUN_TIME"
+      },
+      "retention":  {
+        "policyTimeBucketed":  {
+          "hourly":  5,
+          "daily":  1,
+          "weekly":  4,
+          "monthly":  1,
+          "keepLastN":  5
+        }
+      }
+    },
+    {
+      "id":  "immich-library",
+      "repo":  "immich-backup",
+      "paths":  [
+        "/immich/library",
+        "/immich/profile",
+        "/videos/HomeVideos"
+      ],
+      "schedule":  {
+        "maxFrequencyDays":  30,
+        "clock":  "CLOCK_LOCAL"
+      },
+      "retention":  {
+        "policyKeepAll":  true
+      }
+    }
+  ],
+  "auth":  {
+    "users":  [
+      {
+        "name":  "${AUTH_USER}",
+        "passwordBcrypt":  "${AUTH_PASSWORD_BCRYPT}"
+      }
+    ]
+  }
+}
