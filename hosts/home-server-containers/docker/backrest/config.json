@@ -149,7 +149,7 @@
   "auth":  {
     "users":  [
       {
-        "name":  "${AUTH_USER}",
+        "name":  "admin",
         "passwordBcrypt":  "${AUTH_PASSWORD_BCRYPT}"
       }
     ]
