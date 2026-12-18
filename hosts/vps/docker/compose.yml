@@ -441,6 +441,8 @@ services:
       - /var/lib/docker-data/backrest/data:/data/
       - /var/lib/docker-data/backrest/config:/config/
       - /var/lib/docker-data/backrest/cache:/cache/
+      # declarative config; a directory mount so git replacing the file is picked up on restart
+      - ./backrest:/etc/backrest:ro
       # backup paths
       - /var/lib/docker-data/authelia/:/var/lib/docker-data/authelia:ro
       - /var/lib/docker-data/traefik/data:/var/lib/docker-data/traefik/data:ro
@@ -460,7 +462,13 @@ services:
       TZ: ${TIME_ZONE}
       BACKREST_DATA: /data
       BACKREST_CONFIG: /config/config.json
+      BACKREST_EXTERNAL_CONFIG: /etc/backrest/config.json
       XDG_CACHE_HOME: /cache
+      # expanded by backrest from ${VAR} references in the external config
+      REPO_URI: ${BACKREST_REPO_URI}
+      REPO_PASSWORD: ${BACKREST_REPO_PASSWORD}
+      REPO_ACCESS_KEY_ID: ${BACKREST_REPO_ACCESS_KEY_ID}
+      REPO_SECRET_ACCESS_KEY: ${BACKREST_REPO_SECRET_ACCESS_KEY}
     labels:
       traefik.enable: "true"
       traefik.http.routers.backrest.rule: "Host(`backrest.${BASE_DOMAIN}`)"

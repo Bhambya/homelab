@@ -1,0 +1,94 @@
+{
+  "instance": "vps",
+  "repos": [
+    {
+      "id": "cloudflare-vps-backup",
+      "uri": "${REPO_URI}",
+      "guid": "2d4f9fb5791959d6ad0411aa37da480f483d9423a2d447fb4a11884178952566",
+      "password": "${REPO_PASSWORD}",
+      "env": [
+        "AWS_ACCESS_KEY_ID=${REPO_ACCESS_KEY_ID}",
+        "AWS_SECRET_ACCESS_KEY=${REPO_SECRET_ACCESS_KEY}"
+      ],
+      "prunePolicy": {
+        "schedule": {
+          "cron": "40 3 * * 0",
+          "clock": "CLOCK_LAST_RUN_TIME"
+        },
+        "maxUnusedPercent": 5
+      },
+      "checkPolicy": {
+        "schedule": {
+          "disabled": true,
+          "clock": "CLOCK_LAST_RUN_TIME"
+        },
+        "readDataSubsetPercent": 100
+      },
+      "hooks": [
+        {
+          "conditions": [
+            "CONDITION_ANY_ERROR"
+          ],
+          "actionCommand": {
+            "command": "curl -X POST -F \"body=[{{ .Repo.Id }}] {{ .EventName .Event }} failed with error \"{{ .ShellEscape .Error }} http://apprise:8000/notify/apprise"
+          }
+        },
+        {
+          "conditions": [
+            "CONDITION_CHECK_SUCCESS",
+            "CONDITION_PRUNE_SUCCESS"
+          ],
+          "actionCommand": {
+            "command": "curl -X POST -F \"body=Backrest [{{ .Repo.Id }}] ✅ {{ .EventName .Event }}!\" http://apprise:8000/notify/apprise"
+          }
+        }
+      ],
+      "commandPrefix": {}
+    }
+  ],
+  "plans": [
+    {
+      "id": "docker-data",
+      "repo": "cloudflare-vps-backup",
+      "paths": [
+        "/var/lib/docker-data/apprise/config",
+        "/var/lib/docker-data/authelia",
+        "/var/lib/docker-data/backrest/config",
+        "/var/lib/docker-data/github-release-monitor",
+        "/var/lib/docker-data/lldap",
+        "/var/lib/docker-data/nextcloud/config",
+        "/var/lib/docker-data/nextcloud/custom_apps",
+        "/var/lib/docker-data/nextcloud/data",
+        "/var/lib/docker-data/nextcloud/themes",
+        "/var/lib/docker-data/paperless-ngx",
+        "/var/lib/docker-data/postgres/backups",
+        "/var/lib/docker-data/readeck",
+        "/var/lib/docker-data/traefik",
+        "/var/lib/docker-data/vaultwarden"
+      ],
+      "excludes": [
+        "/var/lib/docker-data/vaultwarden/icon_cache/**",
+        "/var/lib/docker-data/paperless-ngx/media/documents/thumbnails/**",
+        "/var/lib/docker-data/paperless-ngx/data/log/**",
+        "/var/lib/docker-data/paperless-ngx/data/classification_model.pickle",
+        "/var/lib/docker-data/paperless-ngx/data/index/**"
+      ],
+      "schedule": {
+        "cron": "10 5 * * *",
+        "clock": "CLOCK_LOCAL"
+      },
+      "retention": {
+        "policyTimeBucketed": {
+          "hourly": 24,
+          "daily": 10,
+          "weekly": 4,
+          "monthly": 4,
+          "keepLastN": 5
+        }
+      }
+    }
+  ],
+  "auth": {
+    "disabled": true
+  }
+}

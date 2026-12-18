@@ -30,6 +30,8 @@
         service: loki
       - path: "hosts/vps/docker/alloy/"
         service: alloy
+      - path: "hosts/vps/docker/backrest/"
+        service: backrest
   environment:
     PATH: "~/.local/bin:{{ lookup('env', 'PATH') }}"
   tasks:
