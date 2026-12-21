@@ -323,7 +323,7 @@ services:
     restart: unless-stopped
 
   prowlarr:
-    image: linuxserver/prowlarr:3.1.0@sha256:425932f2e287921add8ce5378730de5120e4375f697006d948f1cd6abc209f67
+    image: linuxserver/prowlarr:3.1.0@sha256:1aa1afd6c10534389d0659d61108d9a5a983dff0e7e03e39c93b53a64c2df0e0
     container_name: prowlarr
     network_mode: "service:gluetun" # Routes all traffic through Gluetun
     environment:
@@ -368,7 +368,7 @@ services:
       traefik.http.services.sonarr.loadbalancer.server.port: '8989'
 
   radarr:
-    image: linuxserver/radarr:7.0.3@sha256:aadd795db4c32fd8a94afce373491d37e8030a1c876b845b5eb37f18e79b9bda
+    image: linuxserver/radarr:7.0.3@sha256:07d984c203ea7f124d7382cf8155b3a84737f2d7877447259c9d20b69702d994
     container_name: radarr
     network_mode: "service:gluetun" # Routes all traffic through Gluetun
     environment:
@@ -391,7 +391,7 @@ services:
       traefik.http.services.radarr.loadbalancer.server.port: '7878'
 
   lidarr:
-    image: linuxserver/lidarr:3.1.6@sha256:d5d36bde027db0f0a220998405133b91f2e0bb72126a581677457c05a251d6e4
+    image: linuxserver/lidarr:3.1.6@sha256:840da67c4cb3994238e3d05002851a0ff8f311eb0a37e622720b1e909ee987c9
     container_name: lidarr
     network_mode: "service:gluetun" # Routes all traffic through Gluetun
     environment:
@@ -579,7 +579,7 @@ services:
           memory: 1G
 
   alloy:
-    image: "grafana/alloy:v1.22.1@sha256:74a1164f67d9ca7aa08e2d83cbe757bfcc1347376f89b90ac41ab1b668881ee9"
+    image: "grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74"
     container_name: alloy
     restart: unless-stopped
     networks:
