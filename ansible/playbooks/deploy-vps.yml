@@ -184,11 +184,24 @@
         container_name: "dawarich-db"
       when: restore_backup and (dawarich_backup_files.matched | default(0)) > 0
 
+    # The whatsapp image is built from a submodule, and compose up only builds
+    # images that are missing. Fresh clones have no image, so they build anyway.
+    - name: Check whether the docker-whatsapp submodule changed
+      ansible.builtin.command: >-
+        git diff --name-only {{ repo_update.before }} {{ repo_update.after }}
+        -- hosts/vps/docker/docker-whatsapp
+      args:
+        chdir: "{{ repo_path }}"
+      register: whatsapp_submodule_diff
+      changed_when: false
+      when: repo_update.before is not none and repo_update.before != repo_update.after
+
     - name: Restart services using Docker Compose
       become: true
       community.docker.docker_compose_v2:
         project_src: "{{ host_conf_path }}/docker"
         state: present
+        build: "{{ 'always' if whatsapp_submodule_diff.stdout | default('') | length > 0 else 'policy' }}"
         remove_orphans: true
         wait: true
         wait_timeout: 600
