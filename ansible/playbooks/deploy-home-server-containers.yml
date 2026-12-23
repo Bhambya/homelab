@@ -76,6 +76,19 @@
         state: directory
         mode: "750"
 
+    - name: Create docker-data directories
+      ansible.builtin.file:
+        path: "{{ docker_data_dir }}/{{ item }}"
+        state: directory
+        mode: "750"
+      loop:
+        - dawarich/public
+        - dawarich/watched
+        - dawarich/storage
+        - dawarich/backups
+        # photon's reverse geocoding index; not backed up, it is rebuilt from upstream
+        - photon/data
+
     # Read from the control node so the mapping always matches the vault variables
     - name: Read secret mapping
       ansible.builtin.set_fact:
@@ -109,13 +122,14 @@
         mode: '0644'
       notify: Restart logrotate
 
-    - name: Start immich database container
+    - name: Start database containers
       become: true
       community.docker.docker_compose_v2:
         project_src: "{{ host_conf_path }}/docker"
         state: present
         services:
           - immich_database
+          - dawarich-db
         wait: true
         wait_timeout: 300
       when: restore_backup
@@ -127,6 +141,24 @@
         backup_directory: "{{ docker_data_dir }}/immich/backups"
         container_name: "immich_database"
       when: restore_backup
+
+    # Unlike immich, dawarich may have no backup yet (fresh install), in which
+    # case the DB is left to initialise itself from scratch.
+    - name: Look for an existing dawarich PostgreSQL backup
+      become: true
+      ansible.builtin.find:
+        paths: "{{ docker_data_dir }}/dawarich/backups"
+        patterns: "pg_dumpall_*.sql.gz"
+      register: dawarich_backup_files
+      when: restore_backup
+
+    - name: Restore latest dawarich PostgreSQL backup
+      ansible.builtin.include_role:
+        name: restore_postgres_backup
+      vars:
+        backup_directory: "{{ docker_data_dir }}/dawarich/backups"
+        container_name: "dawarich-db"
+      when: restore_backup and (dawarich_backup_files.matched | default(0)) > 0
 
     - name: Restart services using Docker Compose
       become: true

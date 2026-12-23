@@ -99,6 +99,8 @@
         "/var/lib/docker-data/audiobookshelf",
         "/var/lib/docker-data/backrest/config",
         "/var/lib/docker-data/bazarr/config/backup",
+        "/var/lib/docker-data/dawarich/backups",
+        "/var/lib/docker-data/dawarich/storage",
         "/var/lib/docker-data/immich/backups",
         "/var/lib/docker-data/pinchflat/config",
         "/var/lib/docker-data/prowlarr/config/Backups",

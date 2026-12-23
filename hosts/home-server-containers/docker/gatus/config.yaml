@@ -20,6 +20,17 @@ endpoints:
         description: "home server: healthcheck failed"
         send-on-resolved: true
 
+  - name: dawarich
+    url: "http://dawarich:3000/api/v1/health"
+    interval: 60s
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].status == ok"
+    alerts:
+      - type: telegram
+        description: "home server: healthcheck failed"
+        send-on-resolved: true
+
   - name: filebrowser
     url: "https://filebrowser.home.${BASE_DOMAIN}/"
     interval: 60s
