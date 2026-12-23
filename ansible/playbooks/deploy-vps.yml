@@ -91,12 +91,6 @@
       loop:
         - github-release-monitor
         - filebrowser
-        - dawarich/public
-        - dawarich/watched
-        - dawarich/storage
-        - dawarich/backups
-        # photon's reverse geocoding index; not backed up, it is rebuilt from upstream
-        - photon/data
         # written by OliveTin's container list refresh action
         - olivetin/entities
 
@@ -153,7 +147,6 @@
         state: present
         services:
           - postgres
-          - dawarich-db
         wait: true
         wait_timeout: 300
       when: restore_backup
@@ -165,24 +158,6 @@
         backup_directory: "{{ docker_data_dir }}/postgres/backups"
         container_name: "postgres"
       when: restore_backup
-
-    # Unlike the shared postgres instance, dawarich may have no backup yet (fresh
-    # install), in which case the DB is left to initialise itself from scratch.
-    - name: Look for an existing dawarich PostgreSQL backup
-      become: true
-      ansible.builtin.find:
-        paths: "{{ docker_data_dir }}/dawarich/backups"
-        patterns: "pg_dumpall_*.sql.gz"
-      register: dawarich_backup_files
-      when: restore_backup
-
-    - name: Restore latest dawarich PostgreSQL backup
-      ansible.builtin.include_role:
-        name: restore_postgres_backup
-      vars:
-        backup_directory: "{{ docker_data_dir }}/dawarich/backups"
-        container_name: "dawarich-db"
-      when: restore_backup and (dawarich_backup_files.matched | default(0)) > 0
 
     # The whatsapp image is built from a submodule, and compose up only builds
     # images that are missing. Fresh clones have no image, so they build anyway.

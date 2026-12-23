@@ -124,6 +124,17 @@ http:
       service: home
       tls:
         certResolver: cloudflare
+    # No addHomeSubdomainToHostHeader: dawarich builds redirect URLs from the Host
+    # header, so it must see the public hostname. The home Traefik routes both.
+    # No authelia either: dawarich has its own login and token-authenticated
+    # tracker APIs (OwnTracks/Overland) that forward-auth would break.
+    dawarich-home:
+      middlewares:
+        - bypass-authelia
+      rule: 'Host(`dawarich.{{ env "BASE_DOMAIN" }}`)'
+      service: home
+      tls:
+        certResolver: cloudflare
     immich-home:
       middlewares:
         - bypass-authelia
