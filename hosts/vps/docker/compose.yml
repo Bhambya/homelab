@@ -264,7 +264,7 @@ services:
 
   stirling-pdf:
     container_name: "stirling-pdf"
-    image: "stirlingtools/stirling-pdf:3.6.1"
+    image: "stirlingtools/stirling-pdf:3.6.2"
     volumes:
       - /var/lib/docker-data/stirling-pdf/trainingData:/usr/share/tessdata # Required for extra OCR languages
       - /var/lib/docker-data/stirling-pdf/extraConfigs:/configs
@@ -980,7 +980,7 @@ services:
       traefik.http.middlewares.nextcloud-headers.headers.stsIncludeSubdomains: "true"
 
   collabora:
-    image: collabora/code:26.04.6.2.1
+    image: collabora/code:26.04.7.1.1
     container_name: collabora
     restart: unless-stopped
     networks:
