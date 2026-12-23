@@ -19,7 +19,7 @@ module "adguard" {
   proxmox_node     = "proxmox"
   hostname         = "adguard"
   cpu_cores        = 2
-  dedicated_memory = 1024
+  dedicated_memory = 1536
   floating_memory  = 700
   disk_size        = 8
   disk_import_from = proxmox_virtual_environment_download_file.ubuntu_cloud_image.id
@@ -49,7 +49,7 @@ module "tailscale" {
   proxmox_node     = "proxmox"
   hostname         = "tailscale"
   cpu_cores        = 2
-  dedicated_memory = 1024
+  dedicated_memory = 1536
   floating_memory  = 700
   disk_size        = 8
   disk_import_from = proxmox_virtual_environment_download_file.ubuntu_cloud_image.id
@@ -85,7 +85,7 @@ module "wireguard-router" {
   proxmox_node     = "proxmox"
   hostname         = "wireguard-router"
   cpu_cores        = 2
-  dedicated_memory = 1024
+  dedicated_memory = 1536
   floating_memory  = 700
   disk_size        = 8
   disk_import_from = proxmox_virtual_environment_download_file.ubuntu_cloud_image.id
