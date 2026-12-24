@@ -275,6 +275,25 @@
       ],
       // 8.1.2135 is actually 0.8.1.2135 tagged without the leading 0
       "allowedVersions": "!/^8\\.1\\.2135$/"
+    },
+    // Keep these last: they must override the groupName set by earlier rules. A grouped PR only follows one
+    // schedule, so the weekly updates need their own group.
+    {
+      "description": "Limits linuxserver digest PRs to once a week, the images are rebuilt very frequently",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["linuxserver/**"],
+      "matchUpdateTypes": ["digest"],
+      "extends": ["schedule:weekly"],
+      "groupName": "LinuxServer rebuilds"
+    },
+    {
+      // jellyfin tags contain the ls build number, so its rebuilds show up as patch updates instead of digests
+      "description": "Limits linuxserver jellyfin rebuild PRs to once a week",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["linuxserver/jellyfin"],
+      "matchUpdateTypes": ["patch"],
+      "extends": ["schedule:weekly"],
+      "groupName": "LinuxServer rebuilds"
     }
   ],
   "prBodyTemplate": "This PR updates dependencies.\n\n{{{table}}}\n\n{{{notes}}}\n\n---\n\n🤖 This PR was generated automatically by Renovate Bot.\n\n**Before merging:**\n- [ ] Review the changelog/release notes for breaking changes\n- [ ] Test the updated services in a staging environment if possible\n- [ ] Ensure backup procedures are in place\n- [ ] Monitor services after deployment\n\n**Deployment notes:**\n- Run `docker compose -f docker/compose.yml pull` to pull new images\n- Run `docker compose -f docker/compose.yml up -d` to restart services with new images\n- Check service health with `docker compose -f docker/compose.yml ps`",
