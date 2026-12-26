@@ -740,7 +740,7 @@ services:
       traefik.http.routers.apprise.tls.certresolver: "cloudflare"
 
   audiobookshelf:
-    image: ghcr.io/advplyr/audiobookshelf:2.39.0
+    image: ghcr.io/advplyr/audiobookshelf:3.0.0
     container_name: audiobookshelf
     restart: unless-stopped
     networks:
