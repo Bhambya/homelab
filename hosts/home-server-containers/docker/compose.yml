@@ -156,7 +156,7 @@ services:
     # Uncomment the DB_STORAGE_TYPE: 'HDD' var if your database isn't stored on SSDs
     # DB_STORAGE_TYPE: 'HDD'
     volumes:
-      - /var/lib/docker-data/immich/db:/var/lib/postgresql/18/docker
+      - /var/lib/docker-data/immich/db:/var/lib/postgresql
     networks:
       immich:
     restart: unless-stopped
