@@ -43,6 +43,16 @@ http:
         middlewares:
           - "my-robots-txt"
     # response rewrite
+    rewriteHomeResponseHeadersWithoutHome:
+      plugin:
+        rewriteHeaders:
+          rewrites:
+            - header: "Location"
+              regex: '^https?://(\w+?)\.home\.{{ env "BASE_DOMAIN" | replace "." "\\." }}(.*)$'
+              replacement: 'https://${1}.{{ env "BASE_DOMAIN" }}${2}'
+            - header: "Set-Cookie"
+              regex: '^(.+?)Domain\=(\w+?)\.home\.{{ env "BASE_DOMAIN" | replace "." "\\." }}(.*)$'
+              replacement: '${1}Domain=${2}.{{ env "BASE_DOMAIN" }}${3}'
     rewriteHomeResponseHeaders:
       plugin:
         rewriteHeaders:
@@ -120,6 +130,7 @@ http:
       middlewares:
         - bypass-authelia
         - "addHomeSubdomainToHostHeader"
+        - rewriteHomeResponseHeadersWithoutHome
       rule: 'Host(`audiobookshelf.{{ env "BASE_DOMAIN" }}`)'
       service: home
       tls:
@@ -147,6 +158,7 @@ http:
       middlewares:
         - bypass-authelia
         - "addHomeSubdomainToHostHeader"
+        - rewriteHomeResponseHeadersWithoutHome
       service: home
       rule: 'Host(`jellyfin.{{ env "BASE_DOMAIN" }}`)'
       tls:
