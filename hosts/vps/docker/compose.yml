@@ -663,14 +663,14 @@ services:
 
   postgres:
     container_name: postgres
-    image: postgres:18.7-alpine
+    image: postgres:19.0-alpine
     networks:
       - postgres
     environment:
       - POSTGRES_PASSWORD=password
     restart: unless-stopped
     volumes:
-      - /var/lib/docker-data/postgres/data:/var/lib/postgresql/18/docker
+      - /var/lib/docker-data/postgres/data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d atuin"]
       interval: 10s
