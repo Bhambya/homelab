@@ -330,4 +330,24 @@ identity_providers:
           - 'groups'
         userinfo_signed_response_alg: 'none'
         token_endpoint_auth_method: 'client_secret_post'
-
+      - client_name: 'audiobookshelf'
+        client_id: {{ mustEnv "CUSTOM_AUTHELIA_OIDC_AUDIOBOOKSHELF_CLIENT_ID" | msquote }}
+        client_secret: {{ mustEnv "CUSTOM_AUTHELIA_OIDC_AUDIOBOOKSHELF_CLIENT_SECRET_HASH" | msquote }}
+        public: false
+        authorization_policy: 'two_factor'
+        require_pkce: true
+        pkce_challenge_method: 'S256'
+        consent_mode: implicit
+        ## Requires "Subfolder for Redirect URLs" to be set to "None" in audiobookshelf
+        redirect_uris:
+          - 'https://audiobookshelf.{{ mustEnv "BASE_DOMAIN" }}/auth/openid/callback'
+          - 'https://audiobookshelf.{{ mustEnv "BASE_DOMAIN" }}/auth/openid/mobile-redirect'
+          - 'https://audiobookshelf.home.{{ mustEnv "BASE_DOMAIN" }}/auth/openid/callback'
+          - 'https://audiobookshelf.home.{{ mustEnv "BASE_DOMAIN" }}/auth/openid/mobile-redirect'
+        scopes:
+          - 'openid'
+          - 'profile'
+          - 'email'
+          - 'groups'
+        userinfo_signed_response_alg: 'none'
+        token_endpoint_auth_method: 'client_secret_basic'

@@ -126,11 +126,12 @@ http:
       service: "api@internal"
       tls:
         certResolver: cloudflare
+    # No addHomeSubdomainToHostHeader: audiobookshelf builds its OIDC redirect URLs
+    # from the Host header and rejects logins when it differs from the public hostname.
+    # The home Traefik routes both.
     audiobookshelf-home:
       middlewares:
         - bypass-authelia
-        - "addHomeSubdomainToHostHeader"
-        - rewriteHomeResponseHeadersWithoutHome
       rule: 'Host(`audiobookshelf.{{ env "BASE_DOMAIN" }}`)'
       service: home
       tls:

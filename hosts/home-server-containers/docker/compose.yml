@@ -753,7 +753,7 @@ services:
       TZ: ${TIME_ZONE}
     labels:
       traefik.enable: "true"
-      traefik.http.routers.audiobookshelf.rule: "Host(`audiobookshelf.home.${BASE_DOMAIN}`)"
+      traefik.http.routers.audiobookshelf.rule: "Host(`audiobookshelf.home.${BASE_DOMAIN}`) || Host(`audiobookshelf.${BASE_DOMAIN}`)"
       traefik.http.services.audiobookshelf.loadbalancer.server.port: "80"
       traefik.http.routers.audiobookshelf.tls: "true"
       traefik.http.routers.audiobookshelf.tls.certresolver: "cloudflare"
